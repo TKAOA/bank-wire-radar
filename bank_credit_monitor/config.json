@@ -1,0 +1,38 @@
+{
+  "user_agent": "BankWireRadar/1.0 contact ak.basil@yahoo.com",
+  "year": 2026,
+  "delay_seconds": 1.0,
+  "max_filing_documents": 20000,
+  "banks": [
+    {
+      "name": "Zions Bancorporation",
+      "cik": "109380"
+    },
+    {
+      "name": "FirstSun Capital Bancorp",
+      "cik": "1709442"
+    },
+    {
+      "name": "National Bank Holdings",
+      "cik": "1475841"
+    },
+    {
+      "name": "BCB Bancorp",
+      "cik": "1228454"
+    },
+    {
+      "name": "FB Financial",
+      "cik": "1649749"
+    },
+    {
+      "name": "Simmons First National",
+      "cik": "90498"
+    },
+    {
+      "name": "Richmond Mutual Bancorporation",
+      "cik": "1767837"
+    }
+  ],
+  "rolling_days": 30,
+  "universe_refresh_days": 7
+}
