@@ -4,8 +4,23 @@ from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 from urllib.parse import urlparse,parse_qs
 BASE=Path(__file__).resolve().parent.parent
-sys.path.insert(0,str(BASE/'bank_credit_monitor'))
-from monitor import PAGE
+import ast
+
+source = (BASE / "bank_credit_monitor" / "monitor.py").read_text(
+    encoding="utf-8"
+)
+
+tree = ast.parse(source)
+
+PAGE = next(
+    ast.literal_eval(node.value)
+    for node in tree.body
+    if isinstance(node, ast.Assign)
+    and any(
+        isinstance(target, ast.Name) and target.id == "PAGE"
+        for target in node.targets
+    )
+)
 SNAP=BASE/'snapshot.json'
 def snapshot():
  try:return json.loads(SNAP.read_text(encoding='utf-8'))
