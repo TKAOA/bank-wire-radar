@@ -1,0 +1,45 @@
+name: SEC Scheduled Scan
+
+on:
+  schedule:
+    - cron: '15 8 * * 1-5'
+      timezone: 'America/New_York'
+    - cron: '15 13 * * 1-5'
+      timezone: 'America/New_York'
+    - cron: '30 22 * * 1-5'
+      timezone: 'America/New_York'
+
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sec-manual-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run original v6 scanner and export snapshot
+        run: python run_scan.py
+
+      - name: Save snapshot and SQLite checkpoint
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add snapshot.json
+          git add -f bank_credit_monitor/data/filings.sqlite3
+          git diff --cached --quiet || git commit -m 'Update bank radar snapshot and SIC cache'
+          git push
